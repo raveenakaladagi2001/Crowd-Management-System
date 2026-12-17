@@ -2,6 +2,8 @@
 
 A responsive React dashboard for live crowd analytics. It talks directly to the provided Crowd Management API (REST + Socket.IO); there is no custom backend.
 
+**Live demo:** https://crowd-management-system-live.vercel.app (sign in with the test account from the task brief).
+
 ## Screens
 
 - **Login:** email and password against the API, over the office background from the design.
@@ -37,7 +39,14 @@ Copy `frontend/.env.example` to `frontend/.env` to override any of these:
 | `VITE_API_PROXY_TARGET` | Target of the development `/api` proxy. Defaults to `https://hiring-dev.internal.kloudspot.com`. |
 | `VITE_SOCKET_URL` | Socket.IO origin. Defaults to `https://hiring-dev.internal.kloudspot.com`. |
 
-For a production build, set `VITE_API_BASE_URL` to the API origin (the API must allow CORS from your site) and `VITE_SOCKET_URL`, then run `npm run build`.
+For a production build, `frontend/.env.production` sets `VITE_API_BASE_URL` and `VITE_SOCKET_URL` to the API origin (the API allows cross-origin requests), so `npm run build` needs no extra setup.
+
+## Deployment (Vercel)
+
+The `frontend` folder is deployed to Vercel as a static site: https://crowd-management-system-live.vercel.app
+
+- `frontend/vercel.json` sets the Vite build (`npm run build` into `dist`), sends every page route (`/login`, `/dashboard`, `/entries`) to `index.html` so reloads and direct links work, and caches the hashed files in `/assets` for a year.
+- To redeploy from `frontend`: `npx vercel deploy --prod`. The local `.vercel` folder (ignored by Git) links the folder to the Vercel project.
 
 ## Folder structure
 
@@ -50,6 +59,8 @@ For a production build, set `VITE_API_BASE_URL` to the API origin (the API must 
     ├── index.html              HTML shell, fonts and favicon link
     ├── vite.config.js          Vite config, dev /api proxy, vendor chunk split
     ├── .env.example            environment variables (see above)
+    ├── .env.production         API origin for production builds
+    ├── vercel.json             Vercel build, page routing, asset caching
     ├── .oxlintrc.json          lint rules (React hooks)
     ├── public/
     │   ├── favicon.svg         kloudspot tab icon
@@ -137,5 +148,3 @@ The staging API is the bottleneck: it takes 0.3–25 s per analytics call (usual
 - **No polling in hidden tabs:** refreshes pause while the tab is hidden and run once when it becomes visible again.
 - **Lean code:** no unused components, helpers, strings or CSS classes; each selector is defined once.
 - **Bundles:** React, Socket.IO, icons and charts are split into separately cached vendor files. The chart library (the largest dependency) loads only with the Overview, never on the login page. The web font loads without blocking the first paint.
-#   C r o w d - M a n a g e m e n t - S y s t e m  
- 
