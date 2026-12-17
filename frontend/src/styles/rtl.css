@@ -1,0 +1,54 @@
+/* Right-to-left (Arabic) layout. Mirrors the side-specific rules in App.css;
+   everything else (flex rows, grids, text) follows `dir="rtl"` on <html>.
+   Charts and clock-like values stay left-to-right, as is usual in Arabic UIs. */
+
+/* Shell */
+[dir="rtl"] .sidebar { inset: 0 0 0 auto; }
+[dir="rtl"] .main-column { margin-right: 240px; margin-left: 0; }
+[dir="rtl"] .sidebar-collapsed .main-column { margin-right: 68px; margin-left: 0; }
+[dir="rtl"] .nav-link { padding: 0 18px 0 16px; }
+[dir="rtl"] .nav-link.active::before { right: 3px; left: auto; }
+[dir="rtl"] .topbar-actions { margin-right: auto; margin-left: 0; }
+[dir="rtl"] .notification-button .notification-dot { right: auto; left: 7px; }
+[dir="rtl"] .topbar-popover { right: auto; left: 0; }
+[dir="rtl"] .alerts-drawer { right: auto; left: 0; box-shadow: 8px 0 28px #142b3524; }
+[dir="rtl"] .site-options { right: -1px; left: auto; }
+[dir="rtl"] .logout-button,
+[dir="rtl"] .site-select-trigger,
+[dir="rtl"] .site-option,
+[dir="rtl"] .profile-logout,
+[dir="rtl"] .date-picker-trigger,
+[dir="rtl"] table { text-align: right; }
+
+/* Overview */
+[dir="rtl"] .occ-card-pair { padding: 18px 18px 16px 0; }
+[dir="rtl"] .occ-card-pair .occ-stat:last-child { padding-right: 90px; padding-left: 0; }
+[dir="rtl"] .occ-card-pair .occ-stat:last-child::before { right: 0; left: auto; }
+[dir="rtl"] .chart-area,
+[dir="rtl"] .donut-chart { direction: ltr; }
+
+/* Crowd Entries */
+[dir="rtl"] .visitor-avatar { margin-right: 0; margin-left: 10px; }
+[dir="rtl"] .page-arrow svg { transform: scaleX(-1); }
+
+/* Login */
+[dir="rtl"] .outlined-field label { right: 8px; left: auto; }
+[dir="rtl"] .password-toggle { right: auto; left: 2px; }
+[dir="rtl"] .login-card .outlined-field.password-field input { padding-right: 11px; padding-left: 44px; }
+
+@media (max-width: 1100px) {
+  [dir="rtl"] .main-column { margin-right: 210px; margin-left: 0; }
+  [dir="rtl"] .nav-link { padding-right: 16px; }
+}
+
+@media (max-width: 760px) {
+  [dir="rtl"] .sidebar { transform: translateX(101%); }
+  [dir="rtl"] .mobile-nav-open .sidebar { transform: translateX(0); }
+  [dir="rtl"] .main-column,
+  [dir="rtl"] .sidebar-collapsed .main-column { margin-right: 0; }
+}
+
+@media (max-width: 520px) {
+  [dir="rtl"] .occ-card-pair { padding: 14px 14px 14px 0; }
+  [dir="rtl"] .occ-card-pair .occ-stat:last-child { padding-right: 14px; padding-left: 0; }
+}
